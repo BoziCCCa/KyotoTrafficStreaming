@@ -1,0 +1,27 @@
+# The Flink application: a separate container that submits a PyFlink job
+# to the JobManager at flink-jobmanager:8081 and detaches.
+# Kafka and the Flink cluster must already be running (./start.sh flink).
+#
+# Run:  ./run.sh flink /app/pollution.py --window tumbling --size 60s ...
+#
+# Uses the same image as the cluster (built from flink_app/Dockerfile) so
+# PyFlink, the JVM and the Kafka connector are guaranteed to match.
+
+name: kyoto-flink-app
+
+services:
+  flink-app:
+    image: kyoto-flink:1.18
+    hostname: flink-app
+    working_dir: /app
+    volumes:
+      - ./flink_app:/app                 # code changes apply without rebuilding
+      - ./entities:/entities:ro          # shared spatial entities file
+      - ./Data:/data:ro                  # optional: for ad-hoc file reads
+    entrypoint: ["/opt/flink/bin/flink", "run", "-m", "flink-jobmanager:8081", "-py"]
+    networks:
+      - bigdata
+
+networks:
+  bigdata:
+    external: true

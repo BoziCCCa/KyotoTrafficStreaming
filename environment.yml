@@ -1,0 +1,49 @@
+# Local conda env for host-side work: notebooks, producer, consumer.
+# Versions pinned to known-stable combos — pandas 3.x + pyarrow 26 segfaulted
+# the Jupyter kernel on Windows, so we hold everything at the 2024/early-2025
+# compatibility window.
+#
+# Create once (lives at .conda-env/, already .gitignored):
+#   conda env create -p .\.conda-env -f environment.yml
+#
+# Activate (PowerShell only — conda activate does not play nice in Git Bash):
+#   conda activate .\.conda-env
+#
+# Update after editing this file:
+#   conda env update -p .\.conda-env -f environment.yml --prune
+
+name: kyoto-mobility
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+
+  # Data + notebooks
+  - jupyterlab=4.2.*
+  - pandas=2.2.*
+  - matplotlib-base=3.8.*   # -base skips Qt; Jupyter inline backend is all we use
+  # pyarrow intentionally omitted — conda-forge's pyarrow 16 on Windows has ABI
+  # issues with pandas string ops that cause random kernel crashes during
+  # .str.rsplit, groupbys on strings, etc. We don't read parquet anywhere, so
+  # losing pyarrow costs nothing. Pandas falls back to the numpy string backend.
+
+  # Kafka client (producer + consumer run on the host)
+  - python-confluent-kafka=2.5.*
+
+  # Overpass / HTTP for the Phase 3 entity file builder
+  - requests=2.32.*
+
+  # numpy installed via pip, NOT conda-forge. The conda-forge numpy 1.26 on
+  # Windows ships OpenBLAS DLLs that crash with Windows fatal exception
+  # 0xc06d007f inside matplotlib's tick computation (numpy.linalg.inv in the
+  # ticker code path). The pip wheel bundles its own isolated BLAS and is
+  # reliable. Keep it in the pip section so `conda env create` installs it
+  # AFTER the conda deps and effectively overrides any numpy pulled in by
+  # pandas/matplotlib.
+  - pip
+  - pip:
+      - numpy==1.26.4
+  #
+  # PySpark + PyFlink intentionally NOT installed here. They have conflicting
+  # py4j pins (3.3.0 → 0.10.9.5, flink 1.18 → 0.10.9.7) and cannot share one
+  # env. The jobs run in Docker, so the host doesn't need them to execute.

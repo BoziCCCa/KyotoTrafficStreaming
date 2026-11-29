@@ -1,0 +1,42 @@
+# Local conda environment (lives on D:, not committed)
+.conda-env/
+
+# Raw and derived data (SUMO CSVs are ~1 GB, not committed)
+Data/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# Spark / Ivy package cache (populated by --packages on first run)
+.ivy2/
+.m2/
+
+# Flink local checkpoints / savepoints that leak outside containers
+flink-checkpoints/
+flink-savepoints/
+
+# Folium map output + Overpass geometry cache (regenerable)
+consumer/*.html
+consumer/_*.json
+
+# Benchmark results and logs (machine-specific)
+benchmarks/results.csv
+benchmarks/*.bak
+*.log
+
+# IDE / editor
+.vscode/
+.idea/
+.claude/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db

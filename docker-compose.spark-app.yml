@@ -1,0 +1,39 @@
+# The Spark application: a separate container that joins the cluster's network,
+# submits a streaming job to spark://spark-master:7077 and runs until stopped.
+# Kafka and the Spark cluster must already be running (./start.sh spark).
+#
+# Run:  ./run.sh spark                                    smoke test
+#       ./run.sh spark /app/pollution.py --window ...     streaming job
+#
+# While a job runs, its UI is at http://localhost:4040
+#
+# The ivy-cache volume persists ~/.ivy2 across --rm invocations so the
+# Kafka connector isn't re-downloaded every time.
+
+name: kyoto-spark-app
+
+services:
+  spark-app:
+    build: ./spark_app
+    image: kyoto-spark-app
+    hostname: spark-app
+    ports:
+      - "4040:4040"
+    volumes:
+      - ./spark_app:/app                 # code changes apply without rebuilding
+      - ./entities:/entities:ro          # shared spatial entities file
+      - ./Data:/data:ro                  # optional: for ad-hoc file reads
+      - spark-events:/tmp/spark-events   # event logs for the history server
+      - ivy-cache:/root/.ivy2            # cache --packages downloads
+    networks:
+      - bigdata
+
+volumes:
+  spark-events:
+    external: true
+    name: spark-events
+  ivy-cache:
+
+networks:
+  bigdata:
+    external: true
