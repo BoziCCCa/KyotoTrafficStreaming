@@ -1,0 +1,298 @@
+{
+  "bbox": {
+    "lon_min": 135.732,
+    "lon_max": 135.787,
+    "lat_min": 34.985,
+    "lat_max": 35.033
+  },
+  "radius_m": 250,
+  "pois": [
+    {
+      "id": "karasuma_oike",
+      "name": "Karasuma Oike",
+      "category": "station",
+      "lon": 135.75965,
+      "lat": 35.01082
+    },
+    {
+      "id": "poi",
+      "name": "学進館",
+      "category": "school",
+      "lon": 135.75832,
+      "lat": 35.01115
+    },
+    {
+      "id": "old_building",
+      "name": "old building",
+      "category": "landmark",
+      "lon": 135.75944,
+      "lat": 35.00601
+    },
+    {
+      "id": "poi",
+      "name": "足立病院",
+      "category": "hospital",
+      "lon": 135.76119,
+      "lat": 35.01263
+    },
+    {
+      "id": "poi",
+      "name": "足立病院 小児科",
+      "category": "hospital",
+      "lon": 135.76156,
+      "lat": 35.01262
+    },
+    {
+      "id": "kyoto_samurai_ninja_museum_with_experience",
+      "name": "KYOTO SAMURAI NINJA MUSEUM With Experience",
+      "category": "landmark",
+      "lon": 135.76357,
+      "lat": 35.00728
+    },
+    {
+      "id": "kyoto_samurai_kyoto_swords_annex_of_kyoto_samurai_museum",
+      "name": "Kyoto Samurai & Kyoto Swords (Annex of Kyoto Samurai Museum)",
+      "category": "landmark",
+      "lon": 135.76357,
+      "lat": 35.00726
+    },
+    {
+      "id": "koyamaen",
+      "name": "koyamaen",
+      "category": "landmark",
+      "lon": 135.75507,
+      "lat": 35.01085
+    },
+    {
+      "id": "karasuma",
+      "name": "Karasuma",
+      "category": "station",
+      "lon": 135.76045,
+      "lat": 35.00369
+    },
+    {
+      "id": "poi",
+      "name": "ハロー！パソコン教室",
+      "category": "school",
+      "lon": 135.75991,
+      "lat": 35.00257
+    },
+    {
+      "id": "wakukwakukan_wakjapan_com",
+      "name": "Wakukwakukan Wakjapan.com",
+      "category": "school",
+      "lon": 135.76247,
+      "lat": 35.01476
+    },
+    {
+      "id": "shij",
+      "name": "Shijō",
+      "category": "station",
+      "lon": 135.75965,
+      "lat": 35.00247
+    },
+    {
+      "id": "poi",
+      "name": "松岡眼科",
+      "category": "hospital",
+      "lon": 135.76349,
+      "lat": 35.00319
+    },
+    {
+      "id": "marutamachi",
+      "name": "Marutamachi",
+      "category": "station",
+      "lon": 135.75955,
+      "lat": 35.01629
+    },
+    {
+      "id": "poi",
+      "name": "山元病院",
+      "category": "hospital",
+      "lon": 135.75135,
+      "lat": 35.00564
+    },
+    {
+      "id": "poi",
+      "name": "京都 茶禅",
+      "category": "school",
+      "lon": 135.75335,
+      "lat": 35.01553
+    },
+    {
+      "id": "daiun_in_daiun_in_temple",
+      "name": "Daiun-in;Daiun-In Temple",
+      "category": "place_of_worship",
+      "lon": 135.78006,
+      "lat": 35.00211
+    },
+    {
+      "id": "poi",
+      "name": "橘公園",
+      "category": "park",
+      "lon": 135.74649,
+      "lat": 35.02771
+    }
+  ],
+  "streets": [
+    {
+      "id": "kawaramachi_street",
+      "name": "Kawaramachi Street",
+      "osm_ways": [
+        174762069,
+        174762070,
+        174762071,
+        268601755,
+        268601769,
+        273471519,
+        554834984,
+        559409911,
+        843908922,
+        963225382,
+        966123751,
+        974027184,
+        1021559402,
+        1101850021,
+        1101850022,
+        1101850023,
+        1101850024,
+        1101850032,
+        1101850037,
+        1101850040,
+        1101850043,
+        1101850045,
+        1493785948,
+        1494197784,
+        1509471528,
+        1556761388,
+        1556761389,
+        1558825823,
+        1558825824,
+        1563067748,
+        1569873464,
+        1569873467
+      ]
+    },
+    {
+      "id": "marutamachi_street",
+      "name": "Marutamachi Street",
+      "osm_ways": [
+        27015222,
+        273034619,
+        318977729,
+        318977730,
+        318977731,
+        380081447,
+        380081448,
+        600354684,
+        895416011,
+        966123752,
+        978347081,
+        1039509875,
+        1132386480,
+        1184377689,
+        1184377690,
+        1309504666,
+        1353102605,
+        1353102606,
+        1455336753,
+        1496540581,
+        1496540582,
+        1496540584,
+        1496540585,
+        1496540587,
+        1496540589,
+        1496540590,
+        1496540592,
+        1581537811,
+        1581537864
+      ]
+    },
+    {
+      "id": "shijo_street",
+      "name": "Shijo Street",
+      "osm_ways": [
+        27427466,
+        28322073,
+        174762073,
+        273924625,
+        273924626,
+        380083522,
+        385665653,
+        465069431,
+        465069436,
+        531353909,
+        678103923,
+        843727820,
+        854442449,
+        903981752,
+        964931603,
+        977465923,
+        1496344393,
+        1510539685,
+        1576057355,
+        1576057356
+      ]
+    },
+    {
+      "id": "horikawa_street",
+      "name": "Horikawa Street",
+      "osm_ways": [
+        26694547,
+        28341901,
+        46835723,
+        46835724,
+        256843852,
+        273924598,
+        273924630,
+        273924632,
+        683012343,
+        683012347,
+        721942031,
+        753485944,
+        966474543,
+        977465928,
+        977465930,
+        1317368305,
+        1574857652
+      ]
+    },
+    {
+      "id": "oike_street",
+      "name": "Oike Street",
+      "osm_ways": [
+        26580996,
+        27580563,
+        27794267,
+        27794268,
+        27794277,
+        27794279,
+        296062481,
+        476097669,
+        592012033,
+        963225381,
+        963318594,
+        963322184,
+        978085964,
+        978085967
+      ]
+    },
+    {
+      "id": "higashioji_street",
+      "name": "Higashioji Street",
+      "osm_ways": [
+        28559440,
+        28559441,
+        117527607,
+        296684662,
+        486230758,
+        854442451,
+        927616844,
+        927616846,
+        927616848,
+        981951788,
+        1271815574
+      ]
+    }
+  ]
+}
